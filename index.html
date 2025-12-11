@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish Info Translator</title>
+<style>
+  /* --- Body & Container --- */
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 10px;
+  }
+  .container {
+    width: 400px;
+    background: #fff;
+    border-radius: 25px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    position: relative;
+    text-align: center;
+  }
+
+  /* --- Title --- */
+  h1 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  /* --- Labels & Inputs --- */
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: left;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  /* --- Buttons --- */
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+  }
+  button:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+  }
+  #selfBtn { background-color: #2196F3; }
+  #otherBtn { background-color: #9C27B0; }
+  #backBtn { background-color: #f44336; }
+  #againBtn { background-color: #4CAF50; }
+
+  /* --- Result Box --- */
+  #result {
+    display: none;
+    background-color: #f0fff0;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    font-size: 15px;
+    white-space: pre-wrap;
+    text-align: left;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Spanish Translator</h1>
+
+  <label for="name">Name:</label>
+  <input type="text" id="name" placeholder="Enter name">
+
+  <label for="age">Age:</label>
+  <input type="text" id="age" placeholder="Enter age">
+
+  <label for="nat">Nationality:</label>
+  <input type="text" id="nat" placeholder="Enter nationality">
+
+  <label for="lang">Language Spoken:</label>
+  <input type="text" id="lang" placeholder="Enter language">
+
+  <button id="selfBtn">Introducing Self</button>
+  <button id="otherBtn">Introducing Other</button>
+
+  <div id="result"></div>
+
+  <button id="backBtn" style="display:none;">Back</button>
+  <button id="againBtn" style="display:none;">Input Again</button>
+</div>
+
+<script>
+  const nameInput = document.getElementById('name');
+  const ageInput = document.getElementById('age');
+  const natInput = document.getElementById('nat');
+  const langInput = document.getElementById('lang');
+  const resultDiv = document.getElementById('result');
+  const selfBtn = document.getElementById('selfBtn');
+  const otherBtn = document.getElementById('otherBtn');
+  const backBtn = document.getElementById('backBtn');
+  const againBtn = document.getElementById('againBtn');
+
+  function validateFields() {
+    return nameInput.value && ageInput.value && natInput.value && langInput.value;
+  }
+
+  function showResult(text) {
+    resultDiv.style.display = 'block';
+    resultDiv.textContent = text;
+    selfBtn.style.display = 'none';
+    otherBtn.style.display = 'none';
+    backBtn.style.display = 'block';
+    againBtn.style.display = 'block';
+  }
+
+  function backToInput() {
+    resultDiv.style.display = 'none';
+    selfBtn.style.display = 'block';
+    otherBtn.style.display = 'block';
+    backBtn.style.display = 'none';
+    againBtn.style.display = 'none';
+  }
+
+  function inputAgain() {
+    nameInput.value = '';
+    ageInput.value = '';
+    natInput.value = '';
+    langInput.value = '';
+    backToInput();
+  }
+
+  selfBtn.addEventListener('click', () => {
+    if (!validateFields()) return alert('Please fill all fields.');
+    const text = `Result\n\nMi nombre es ${nameInput.value}. (My name is ${nameInput.value})\nTengo ${ageInput.value} años. (I am ${ageInput.value} years old)\nSoy ${natInput.value}. (I am ${natInput.value})\nHablo ${langInput.value}. (I speak ${langInput.value})`;
+    showResult(text);
+  });
+
+  otherBtn.addEventListener('click', () => {
+    if (!validateFields()) return alert('Please fill all fields.');
+    const text = `Result\n\nSe llama ${nameInput.value}. (His/Her name is ${nameInput.value})\nTiene ${ageInput.value} años. (He/She is ${ageInput.value} years old)\nEs de ${natInput.value}. (He/She is from ${natInput.value})\nHabla ${langInput.value}. (He/She speaks ${langInput.value})`;
+    showResult(text);
+  });
+
+  backBtn.addEventListener('click', backToInput);
+  againBtn.addEventListener('click', inputAgain);
+</script>
+
+</body>
+</html>
